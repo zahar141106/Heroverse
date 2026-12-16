@@ -1,5 +1,23 @@
-from app.models.universe import Universe
-from app.models.character import Character
-from app.models.comic import Comic
+from app.models.character import (
+    Character,
+    CharacterTranslation,
+    CharacterSection,
+    CharacterSectionTranslation,
+    CharacterFact,
+    CharacterFactTranslation
+)
+from app.models.comic import Comic, ComicTranslation
+from app.models.universe import Universe, UniverseTranslation
 
-__all__ = ["Universe", "Character", "Comic"]
+__all__ = [
+    "Character",
+    "CharacterTranslation",
+    "CharacterSection",
+    "CharacterSectionTranslation",
+    "CharacterFact",
+    "CharacterFactTranslation",
+    "Comic",
+    "ComicTranslation",
+    "Universe",
+    "UniverseTranslation"
+]
