@@ -335,8 +335,12 @@ function App() {
                             {comics.map((comic, index) => (
                                 <article className="comic-card" key={comic.id}>
                                     <div className="comic-cover">
+                                        <img
+                                            src={comic.cover_path}
+                                            alt={`${comic.title} cover`}
+                                            loading="lazy"
+                                        />
                                         <span>{String(index + 1).padStart(3, '0')}</span>
-                                        <BookOpen size={35} />
                                     </div>
 
                                     <div className="comic-info">

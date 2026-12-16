@@ -1,4 +1,3 @@
-
 from datetime import date
 
 from app import create_app
@@ -362,6 +361,7 @@ def seed_comics(character):
             "artists": "Don Heck, Jack Kirby",
             "title": "Tales of Suspense #39",
             "tag": "FIRST APPEARANCE",
+            "cover_path": "/images/comics/tales-of-suspense-39.jpg",
             "description": (
                 "The historic debut of Tony Stark and the original "
                 "Iron Man, introducing one of Marvel's most iconic heroes."
@@ -376,6 +376,7 @@ def seed_comics(character):
             "artists": "John Romita Jr.",
             "title": "Demon in a Bottle",
             "tag": "CHARACTER DEFINING",
+            "cover_path": "/images/comics/demon-in-a-bottle.jpg",
             "description": (
                 "A landmark storyline exploring Tony Stark's struggle "
                 "with alcoholism and the personal cost of being Iron Man."
@@ -390,6 +391,7 @@ def seed_comics(character):
             "artists": "Adi Granov",
             "title": "Extremis",
             "tag": "MODERN CLASSIC",
+            "cover_path": "/images/comics/extremis.jpg",
             "description": (
                 "A defining modern Iron Man story that reimagines "
                 "the relationship between Tony Stark and his armor."
@@ -404,6 +406,7 @@ def seed_comics(character):
             "artists": "David Marquez",
             "title": "Civil War II",
             "tag": "MARVEL EVENT",
+            "cover_path": "/images/comics/civil-war-ii.jpg",
             "description": (
                 "A major Marvel event placing Tony Stark at the center "
                 "of a conflict over prediction, responsibility, "
@@ -425,6 +428,7 @@ def seed_comics(character):
         comic.publication_date = data["publication_date"]
         comic.creators = data["creators"]
         comic.artists = data["artists"]
+        comic.cover_path = data["cover_path"]
 
         update_or_create_translation(
             ComicTranslation,
