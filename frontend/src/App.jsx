@@ -5,9 +5,17 @@ import CharacterViewer from './components/CharacterViewer'
 
 function App() {
     const [resetSignal, setResetSignal] = useState(0)
+    const [modelReady, setModelReady] = useState(false)
 
     return (
         <div className="app">
+            <div className={`page-loader ${modelReady ? 'page-loader-hidden' : ''}`}>
+                <div className="model-loader">
+                    <div className="loader-spinner" />
+                    <span>INITIALIZING HERO SYSTEM</span>
+                </div>
+            </div>
+
             <header className="header">
                 <a className="logo" href="/">
                     HERO<span>VERSE</span>
@@ -32,7 +40,10 @@ function App() {
                     <span>001 — IRON MAN</span>
                 </div>
 
-                <CharacterViewer resetSignal={resetSignal} />
+                <CharacterViewer
+                    resetSignal={resetSignal}
+                    onReady={() => setModelReady(true)}
+                />
 
                 <div className="stage-controls">
                     <button
@@ -51,7 +62,7 @@ function App() {
 
                 <div className="stage-bottom">
                     <span>TONY STARK</span>
-                    <span>MARK — ARMOR SYSTEM</span>
+                    <span>MARK - ARMOR SYSTEM</span>
                 </div>
             </main>
         </div>

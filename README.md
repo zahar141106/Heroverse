@@ -45,29 +45,18 @@ python run.py
 
 The Iron Man 3D model used in this project was created by **Grant Riley (@grandriley)**.
 
-- Model: [Iron Man — Sketchfab](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65)
-- Author: [Grant Riley](https://sketchfab.com/grandriley)
-- License: Creative Commons Attribution-NonCommercial (CC BY-NC)
+- Original model: [Iron Man — Sketchfab](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65)
+- Creator: [Grant Riley](https://sketchfab.com/grandriley)
+- License: [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-The model is redistributed under its original license. Commercial use of this model is not permitted under CC BY-NC.
+The model is redistributed under its original license. Redistribution and adaptation must comply with the license terms. Commercial use of the model is not permitted without separate permission from the relevant rights holder.
 
-The model is not an original creation of this project. All rights to the Iron Man character and related Marvel intellectual property belong to their respective rights holders.
+The CC BY-NC license applies to the 3D model and does not grant rights to the Iron Man character, Marvel intellectual property, trademarks, or related materials.
+
+Heroverse is an independent fan-made project and is not affiliated with or endorsed by Marvel.
 
 ## License
 
 The project's original source code is provided for viewing and learning. Third-party assets retain their respective licenses and terms.
 
 See individual asset attributions for details.
-## 3D Model Attribution
-
-The Iron Man 3D model used in this project was created by **Grant Riley (@grandriley)**.
-
-- Original model: https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65
-- Creator: Grant Riley
-- License: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-
-The model is included under its original Creative Commons Attribution-NonCommercial 4.0 International license. Redistribution and adaptation must comply with the license terms. Commercial use requires separate permission from the relevant rights holder.
-
-The CC BY-NC license applies to the 3D model and does not grant rights to the Iron Man character, Marvel intellectual property, trademarks, or related materials.
-
-Heroverse is an independent fan-made project and is not affiliated with or endorsed by Marvel.
