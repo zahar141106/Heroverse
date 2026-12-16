@@ -1,11 +1,9 @@
-
 import { useEffect, useRef, useState } from 'react'
 import {
     RotateCcw,
     Menu,
     ArrowDown,
     ExternalLink,
-    BookOpen,
     Cpu,
     Zap,
     Globe,
@@ -18,6 +16,55 @@ const factIcons = {
     genius: Cpu,
     'arc-reactor': Zap,
     'stark-industries': Shield
+}
+
+const translations = {
+    en: {
+        archive: 'CHARACTER ARCHIVE',
+        menu: 'Open menu',
+        archiveError: 'CHARACTER ARCHIVE ERROR',
+        unavailable: 'CHARACTER ARCHIVE IS UNAVAILABLE',
+        universe: 'MARVEL UNIVERSE',
+        heroEyebrow: 'THE MAN BEHIND THE ARMOR',
+        defaultTagline: 'GENIUS. BILLIONAIRE. INVENTOR. HERO.',
+        drag: 'DRAG TO ROTATE',
+        scroll: 'SCROLL TO EXPLORE',
+        fullName: 'ANTHONY EDWARD STARK',
+        industries: 'STARK INDUSTRIES · EST. 1940',
+        discover: 'SCROLL TO DISCOVER',
+        beginning: '01 / THE BEGINNING',
+        originalArmor: 'THE ORIGINAL ARMOR',
+        man: '02 / THE MAN',
+        multiverse: '03 / THE MULTIVERSE',
+        legacy: '04 / THE LEGACY',
+        archive: '05 / THE ARCHIVE',
+        exploreComics: 'EXPLORE MARVEL COMICS',
+        footer: 'THE STORY OF TONY STARK',
+        endFile: 'END OF FILE — 001'
+    },
+    ru: {
+        archive: 'АРХИВ ПЕРСОНАЖЕЙ',
+        menu: 'Открыть меню',
+        archiveError: 'ОШИБКА АРХИВА ПЕРСОНАЖЕЙ',
+        unavailable: 'АРХИВ ПЕРСОНАЖЕЙ НЕДОСТУПЕН',
+        universe: 'ВСЕЛЕННАЯ MARVEL',
+        heroEyebrow: 'ЧЕЛОВЕК ЗА БРОНЁЙ',
+        defaultTagline: 'ГЕНИЙ. МИЛЛИАРДЕР. ИЗОБРЕТАТЕЛЬ. ГЕРОЙ.',
+        drag: 'ВРАЩАЙТЕ МОДЕЛЬ',
+        scroll: 'ПРОКРУЧИВАЙТЕ СТРАНИЦУ',
+        fullName: 'ЭНТОНИ ЭДВАРД СТАРК',
+        industries: 'STARK INDUSTRIES · ОСНОВАНА В 1940',
+        discover: 'ПРОКРУТИТЕ, ЧТОБЫ УЗНАТЬ',
+        beginning: '01 / НАЧАЛО',
+        originalArmor: 'ОРИГИНАЛЬНАЯ БРОНЯ',
+        man: '02 / ЧЕЛОВЕК',
+        multiverse: '03 / МУЛЬТИВСЕЛЕННАЯ',
+        legacy: '04 / НАСЛЕДИЕ',
+        archive: '05 / АРХИВ',
+        exploreComics: 'ИЗУЧИТЬ КОМИКСЫ MARVEL',
+        footer: 'ИСТОРИЯ ТОНИ СТАРКА',
+        endFile: 'КОНЕЦ ДОСЬЕ — 001'
+    }
 }
 
 function getSection(sections, key) {
@@ -55,8 +102,17 @@ function App() {
     const [archiveData, setArchiveData] = useState(null)
     const [apiError, setApiError] = useState('')
     const [apiLoading, setApiLoading] = useState(true)
+    const [language, setLanguage] = useState(() => {
+        const savedLanguage = window.localStorage.getItem('heroverse-language')
+        return savedLanguage === 'ru' ? 'ru' : 'en'
+    })
 
     const scrollSectionRef = useRef(null)
+    const t = translations[language]
+
+    useEffect(() => {
+        window.localStorage.setItem('heroverse-language', language)
+    }, [language])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -66,9 +122,12 @@ function App() {
                 setApiLoading(true)
                 setApiError('')
 
-                const response = await fetch('/api/characters/tony-stark?lang=en', {
-                    signal: controller.signal
-                })
+                const response = await fetch(
+                    `/api/characters/tony-stark?lang=${language}`,
+                    {
+                        signal: controller.signal
+                    }
+                )
 
                 if (!response.ok) {
                     throw new Error(`API request failed: ${response.status}`)
@@ -95,7 +154,7 @@ function App() {
         loadCharacter()
 
         return () => controller.abort()
-    }, [])
+    }, [language])
 
     const character = archiveData?.character
     const sections = archiveData?.sections || []
@@ -126,23 +185,31 @@ function App() {
 
                 <div className="header-center">
                     <span className="header-indicator" />
-                    CHARACTER ARCHIVE
+                    {t.archive}
                 </div>
 
-                <button className="menu-button" aria-label="Open menu">
+                <button
+                    className="language-button"
+                    onClick={() => setLanguage(value => value === 'en' ? 'ru' : 'en')}
+                    aria-label={language === 'en' ? 'Switch to Russian' : 'Switch to English'}
+                >
+                    {language.toUpperCase()}
+                </button>
+
+                <button className="menu-button" aria-label={t.menu}>
                     <Menu size={21} />
                 </button>
             </header>
 
             {apiError && (
                 <div className="archive-error" role="alert">
-                    CHARACTER ARCHIVE ERROR: {apiError}
+                    {t.archiveError}: {apiError}
                 </div>
             )}
 
             {!apiLoading && !apiError && !archiveData && (
                 <div className="archive-error" role="alert">
-                    CHARACTER ARCHIVE IS UNAVAILABLE
+                    {t.unavailable}
                 </div>
             )}
 
@@ -152,7 +219,7 @@ function App() {
                     <div className="stage-grain" />
 
                     <div className="stage-label">
-                        <span>MARVEL UNIVERSE</span>
+                        <span>{t.universe}</span>
                         <span>001 — IRON MAN</span>
                     </div>
 
@@ -163,13 +230,13 @@ function App() {
                     />
 
                     <div className="hero-heading">
-                        <span className="hero-eyebrow">THE MAN BEHIND THE ARMOR</span>
+                        <span className="hero-eyebrow">{t.heroEyebrow}</span>
                         <h1>
                             {firstName}
                             <br />
                             <span>{lastName}</span>
                         </h1>
-                        <p>{character?.tagline?.toUpperCase() || 'GENIUS. BILLIONAIRE. INVENTOR. HERO.'}</p>
+                        <p>{character?.tagline?.toUpperCase() || t.defaultTagline}</p>
                     </div>
 
                     <div className="stage-controls">
@@ -182,18 +249,18 @@ function App() {
                         </button>
 
                         <div className="viewer-instructions">
-                            <span>DRAG TO ROTATE</span>
-                            <span>SCROLL TO EXPLORE</span>
+                            <span>{t.drag}</span>
+                            <span>{t.scroll}</span>
                         </div>
                     </div>
 
                     <div className="stage-bottom">
-                        <span>ANTHONY EDWARD STARK</span>
-                        <span>STARK INDUSTRIES · EST. 1940</span>
+                        <span>{t.fullName}</span>
+                        <span>{t.industries}</span>
                     </div>
 
                     <div className="scroll-indicator">
-                        <span>SCROLL TO DISCOVER</span>
+                        <span>{t.discover}</span>
                         <ArrowDown size={16} />
                     </div>
                 </main>
@@ -202,7 +269,7 @@ function App() {
             {archiveData && (
                 <>
                     <section className="story-section origin-section">
-                        <div className="section-index">01 / THE BEGINNING</div>
+                        <div className="section-index">{t.beginning}</div>
 
                         <div className="story-grid">
                             <div className="story-copy">
@@ -229,7 +296,7 @@ function App() {
                             <div className="origin-visual">
                                 <div className="origin-number">001</div>
                                 <div className="origin-caption">
-                                    <span>THE ORIGINAL ARMOR</span>
+                                    <span>{t.originalArmor}</span>
                                     <span>MARK I</span>
                                 </div>
                             </div>
@@ -237,7 +304,7 @@ function App() {
                     </section>
 
                     <section className="story-section identity-section">
-                        <div className="section-index">02 / THE MAN</div>
+                        <div className="section-index">{t.man}</div>
 
                         <div className="identity-heading">
                             <span className="section-kicker">
@@ -269,7 +336,7 @@ function App() {
                     </section>
 
                     <section className="story-section multiverse-section">
-                        <div className="section-index">03 / THE MULTIVERSE</div>
+                        <div className="section-index">{t.multiverse}</div>
 
                         <span className="section-kicker">
                             {multiverse.eyebrow}
@@ -294,7 +361,7 @@ function App() {
                     </section>
 
                     <section className="story-section legacy-section">
-                        <div className="section-index">04 / THE LEGACY</div>
+                        <div className="section-index">{t.legacy}</div>
 
                         <div className="legacy-content">
                             <span className="section-kicker">
@@ -323,7 +390,7 @@ function App() {
                     </section>
 
                     <section className="story-section comics-section">
-                        <div className="section-index">05 / THE ARCHIVE</div>
+                        <div className="section-index">{t.archive}</div>
 
                         <span className="section-kicker">
                             {comicsContent.eyebrow}
@@ -374,7 +441,7 @@ function App() {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            EXPLORE MARVEL COMICS
+                            {t.exploreComics}
                             <ExternalLink size={17} />
                         </a>
                     </section>
@@ -385,8 +452,8 @@ function App() {
                 <a className="logo" href="#">
                     HERO<span>VERSE</span>
                 </a>
-                <span>THE STORY OF TONY STARK</span>
-                <span>END OF FILE — 001</span>
+                <span>{t.footer}</span>
+                <span>{t.endFile}</span>
             </footer>
         </div>
     )

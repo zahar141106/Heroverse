@@ -1047,3 +1047,32 @@
         transition-duration: 0.01ms !important;
     }
 }
+.language-button {
+    min-width: 42px;
+    height: 36px;
+    padding: 0 9px;
+    display: grid;
+    place-items: center;
+    color: $color-gold;
+    background: rgba(217, 68, 53, 0.06);
+    border: 1px solid rgba(217, 68, 53, 0.3);
+    font-family: $font-display;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background $transition-fast, border-color $transition-fast;
+}
+
+.language-button:hover {
+    background: rgba(217, 68, 53, 0.16);
+    border-color: $color-accent;
+}
+
+@media (max-width: 650px) {
+    .language-button {
+        min-width: 38px;
+        height: 34px;
+        font-size: 12px;
+    }
+}
