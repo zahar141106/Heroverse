@@ -5,7 +5,7 @@
     width: 100%;
     min-height: 100svh;
     overflow: hidden;
-    background: #020304;
+    background: #080b11;
     color: $color-text;
 }
 
@@ -254,7 +254,7 @@
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: #020304;
+    background: #080b11;
     opacity: 1;
     visibility: visible;
     transition: opacity 0.8s ease, visibility 0.8s ease;
@@ -290,7 +290,7 @@
     position: relative;
     padding: 150px 10%;
     overflow: hidden;
-    background: #07090d;
+    background: #0b1018;
 }
 
 .section-index {
@@ -328,9 +328,7 @@
     min-height: 780px;
     display: flex;
     align-items: center;
-    background:
-        radial-gradient(ellipse at 78% 50%, rgba(217, 68, 53, 0.055), transparent 40%),
-        #080a0e;
+    background: radial-gradient(ellipse at 78% 50%, rgba(217, 68, 53, 0.12), transparent 40%), radial-gradient(ellipse at 15% 80%, rgba(101, 207, 255, 0.07), transparent 35%), #0b111a;
 }
 
 .story-grid {
@@ -443,7 +441,7 @@
 }
 
 .identity-section {
-    background: #050608;
+    background: #090e16;
 }
 
 .identity-heading {
@@ -506,9 +504,7 @@
 }
 
 .multiverse-section {
-    background:
-        radial-gradient(ellipse at 80% 30%, rgba(217, 68, 53, 0.06), transparent 35%),
-        #090c12;
+    background: radial-gradient(ellipse at 80% 30%, rgba(101, 207, 255, 0.13), transparent 38%), radial-gradient(ellipse at 15% 75%, rgba(217, 68, 53, 0.09), transparent 35%), #101824;
 
     >h2 {
         margin-bottom: 85px;
@@ -620,7 +616,7 @@
 }
 
 .comics-section {
-    background: #07090d;
+    background: #0b1018;
 
     >h2 {
         margin-bottom: 75px;
@@ -636,7 +632,7 @@
 .comic-card {
     min-width: 0;
     border: 1px solid rgba(255, 255, 255, 0.09);
-    background: #0b0e13;
+    background: #111722;
     transition: transform $transition-smooth, border-color $transition-smooth;
 
     &:hover {
@@ -1076,3 +1072,59 @@
         font-size: 12px;
     }
 }
+
+.section-kicker,
+.story-year,
+.universe-number,
+.legacy-year {
+    color: $color-gold;
+}
+
+.identity-card svg,
+.comic-cover svg {
+    color: $color-gold;
+}
+
+.universe-item > svg {
+    color: $color-arc;
+}
+
+
+.origin-section {
+    background:
+        linear-gradient(180deg, #020304 0%, #080b11 180px, rgba(11, 17, 26, 0) 420px),
+        radial-gradient(ellipse at 78% 50%, rgba(217, 68, 53, 0.12), transparent 40%),
+        radial-gradient(ellipse at 15% 80%, rgba(101, 207, 255, 0.07), transparent 35%),
+        #0b111a;
+}
+
+.comics-section {
+    background:
+        linear-gradient(180deg, #050608 0%, #090e16 180px, rgba(11, 16, 24, 0) 420px),
+        radial-gradient(ellipse at 80% 35%, rgba(245, 199, 94, 0.07), transparent 38%),
+        #0b1018;
+}
+
+
+.multiverse-section {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -100px;
+    padding-bottom: 250px;
+    background:
+        radial-gradient(ellipse at 80% 30%, rgba(101, 207, 255, 0.1), transparent 38%),
+        radial-gradient(ellipse at 15% 75%, rgba(217, 68, 53, 0.07), transparent 35%),
+        linear-gradient(180deg, #101824 0%, #0c111a 55%, #090e16 100%);
+}
+
+.legacy-section {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    padding-top: 150px;
+    background:
+        linear-gradient(180deg, rgba(9, 14, 22, 0) 0%, rgba(12, 16, 23, 0.8) 35%, #101722 100%),
+        radial-gradient(ellipse at center, rgba(245, 199, 94, 0.12), transparent 45%),
+        linear-gradient(180deg, #090e16, #101722, #090e16);
+}
+
