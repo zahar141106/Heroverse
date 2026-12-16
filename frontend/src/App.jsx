@@ -10,10 +10,6 @@ function App() {
     return (
         <div className="app">
             <div className={`page-loader ${modelReady ? 'page-loader-hidden' : ''}`}>
-                <div className="model-loader">
-                    <div className="loader-spinner" />
-                    <span>INITIALIZING HERO SYSTEM</span>
-                </div>
             </div>
 
             <header className="header">
