@@ -1,4 +1,4 @@
-@use '../abstracts/variables' as *;
+﻿@use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
 .app {
@@ -49,7 +49,7 @@
     height: 6px;
     border-radius: 50%;
     background: $color-accent;
-    box-shadow: 0 0 12px rgba(91, 200, 255, 0.7);
+    box-shadow: 0 0 12px rgba(217, 68, 53, 0.7);
 }
 
 .menu-button {
@@ -329,7 +329,7 @@
     display: flex;
     align-items: center;
     background:
-        radial-gradient(ellipse at 78% 50%, rgba(101, 207, 255, 0.055), transparent 40%),
+        radial-gradient(ellipse at 78% 50%, rgba(217, 68, 53, 0.055), transparent 40%),
         #080a0e;
 }
 
@@ -397,14 +397,14 @@
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.09);
     background:
-        radial-gradient(circle at center, rgba(101, 207, 255, 0.12), transparent 45%),
+        radial-gradient(circle at center, rgba(217, 68, 53, 0.12), transparent 45%),
         linear-gradient(145deg, #111821, #080a0e 70%);
 
     &::before {
         content: '';
         position: absolute;
         inset: 12%;
-        border: 1px solid rgba(101, 207, 255, 0.12);
+        border: 1px solid rgba(217, 68, 53, 0.12);
     }
 
     &::after {
@@ -473,8 +473,8 @@
 
     &:hover {
         transform: translateY(-8px);
-        border-color: rgba(101, 207, 255, 0.35);
-        background: linear-gradient(145deg, rgba(101, 207, 255, 0.07), rgba(255, 255, 255, 0.008));
+        border-color: rgba(217, 68, 53, 0.35);
+        background: linear-gradient(145deg, rgba(217, 68, 53, 0.07), rgba(255, 255, 255, 0.008));
     }
 
     svg {
@@ -507,7 +507,7 @@
 
 .multiverse-section {
     background:
-        radial-gradient(ellipse at 80% 30%, rgba(101, 207, 255, 0.06), transparent 35%),
+        radial-gradient(ellipse at 80% 30%, rgba(217, 68, 53, 0.06), transparent 35%),
         #090c12;
 
     >h2 {
@@ -532,7 +532,7 @@
     &:hover {
         padding-left: 25px;
         padding-right: 25px;
-        background: rgba(101, 207, 255, 0.035);
+        background: rgba(217, 68, 53, 0.035);
     }
 
     >svg {
@@ -569,7 +569,7 @@
     justify-content: center;
     text-align: center;
     background:
-        radial-gradient(ellipse at center, rgba(101, 207, 255, 0.1), transparent 45%),
+        radial-gradient(ellipse at center, rgba(217, 68, 53, 0.1), transparent 45%),
         linear-gradient(180deg, #050608, #080c12, #050608);
 }
 
@@ -609,7 +609,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 1px solid rgba(101, 207, 255, 0.2);
+    border: 1px solid rgba(217, 68, 53, 0.2);
     color: rgba(255, 255, 255, 0.6);
     font-size: 9px;
     letter-spacing: 2px;
@@ -641,7 +641,7 @@
 
     &:hover {
         transform: translateY(-8px);
-        border-color: rgba(101, 207, 255, 0.35);
+        border-color: rgba(217, 68, 53, 0.35);
 
         .comic-cover img {
             transform: scale(1.04);
@@ -657,7 +657,7 @@
     justify-content: center;
     overflow: hidden;
     background:
-        radial-gradient(circle at 50% 40%, rgba(101, 207, 255, 0.2), transparent 35%),
+        radial-gradient(circle at 50% 40%, rgba(217, 68, 53, 0.2), transparent 35%),
         linear-gradient(145deg, #1a2531, #090c12);
 
     &::after {
@@ -678,8 +678,8 @@
     }
 
     svg {
-        color: rgba(101, 207, 255, 0.7);
-        filter: drop-shadow(0 0 20px rgba(101, 207, 255, 0.35));
+        color: rgba(217, 68, 53, 0.7);
+        filter: drop-shadow(0 0 20px rgba(217, 68, 53, 0.35));
     }
 
     img {
@@ -742,7 +742,7 @@
     display: flex;
     align-items: center;
     gap: 20px;
-    border: 1px solid rgba(101, 207, 255, 0.35);
+    border: 1px solid rgba(217, 68, 53, 0.35);
     color: $color-text;
     font-size: 9px;
     letter-spacing: 2px;
@@ -753,7 +753,7 @@
     }
 
     &:hover {
-        background: rgba(101, 207, 255, 0.09);
+        background: rgba(217, 68, 53, 0.09);
         border-color: $color-accent;
     }
 }
