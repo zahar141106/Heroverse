@@ -1,12 +1,12 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
 import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import { gsap } from 'gsap'
 import * as THREE from 'three'
 
-function CharacterModel({ onReady }) {
+function CharacterModel({ onReady, modelRef }) {
     const { scene } = useGLTF('/models/iron-man/iron-man.glb')
     const { gl, scene: worldScene, camera } = useThree()
 
@@ -45,14 +45,18 @@ function CharacterModel({ onReady }) {
         }
     }, [gl, worldScene, camera, model, onReady])
 
-    return <primitive object={model} />
+    return <primitive ref={modelRef} object={model} />
 }
 
-function Scene({ controlsRef, resetSignal, modelReady, onModelReady }) {
+function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSectionRef }) {
     const ambientRef = useRef()
     const keyLightRef = useRef()
     const fillLightRef = useRef()
     const rimLightRef = useRef()
+    const modelRef = useRef()
+    const raycaster = useMemo(() => new THREE.Raycaster(), [])
+
+    const { gl, camera } = useThree()
 
     useEffect(() => {
         if (!modelReady) return
@@ -87,10 +91,85 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady }) {
     }, [modelReady])
 
     useEffect(() => {
+        const canvas = gl.domElement
+
+        const handleWheel = event => {
+            if (!modelRef.current || !controlsRef.current) return
+
+            const rect = canvas.getBoundingClientRect()
+
+            const pointer = new THREE.Vector2(
+                ((event.clientX - rect.left) / rect.width) * 2 - 1,
+                -((event.clientY - rect.top) / rect.height) * 2 + 1
+            )
+
+            raycaster.setFromCamera(pointer, camera)
+
+            const intersections = raycaster.intersectObject(modelRef.current, true)
+
+            if (!intersections.length) return
+
+            event.preventDefault()
+
+            const controls = controlsRef.current
+            const direction = camera.position.clone().sub(controls.target)
+            const distance = direction.length()
+
+            const nextDistance = THREE.MathUtils.clamp(
+                distance * (event.deltaY > 0 ? 1.08 : 0.92),
+                1.8,
+                7
+            )
+
+            camera.position.copy(
+                controls.target.clone().add(
+                    direction.normalize().multiplyScalar(nextDistance)
+                )
+            )
+
+            controls.update()
+        }
+
+        canvas.addEventListener('wheel', handleWheel, { passive: false })
+
+        return () => {
+            canvas.removeEventListener('wheel', handleWheel)
+        }
+    }, [gl, camera, raycaster, controlsRef])
+
+    useEffect(() => {
         if (resetSignal > 0) {
             controlsRef.current?.reset()
         }
     }, [resetSignal, controlsRef])
+
+    useFrame((_, delta) => {
+        const section = scrollSectionRef.current
+        const controls = controlsRef.current
+
+        if (!section || !controls) return
+
+        const scrollRange = section.offsetHeight - window.innerHeight
+
+        const progress = THREE.MathUtils.clamp(
+            (window.scrollY - section.offsetTop) / Math.max(scrollRange, 1),
+            0,
+            1
+        )
+
+        const targetY = THREE.MathUtils.lerp(2.55, 0.85, progress)
+        const nextTargetY = THREE.MathUtils.damp(
+            controls.target.y,
+            targetY,
+            5,
+            delta
+        )
+
+        const difference = nextTargetY - controls.target.y
+
+        controls.target.y = nextTargetY
+        camera.position.y += difference
+    })
 
     return (
         <>
@@ -115,7 +194,10 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady }) {
             />
 
             <Suspense fallback={null}>
-                <CharacterModel onReady={onModelReady} />
+                <CharacterModel
+                    modelRef={modelRef}
+                    onReady={onModelReady}
+                />
             </Suspense>
 
             <OrbitControls
@@ -124,12 +206,12 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady }) {
                 enableDamping
                 dampingFactor={0.08}
                 enablePan={false}
+                enableZoom={false}
                 minDistance={1.8}
                 maxDistance={7}
                 minPolarAngle={0.65}
                 maxPolarAngle={2.2}
                 rotateSpeed={0.6}
-                zoomSpeed={0.7}
             />
 
             <EffectComposer multisampling={0}>
@@ -143,7 +225,7 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady }) {
     )
 }
 
-function CharacterViewer({ resetSignal, onReady }) {
+function CharacterViewer({ resetSignal, onReady, scrollSectionRef }) {
     const controlsRef = useRef()
     const onReadyRef = useRef(onReady)
     const [modelReady, setModelReady] = useState(false)
@@ -181,6 +263,7 @@ function CharacterViewer({ resetSignal, onReady }) {
                     resetSignal={resetSignal}
                     modelReady={modelReady}
                     onModelReady={handleModelReady}
+                    scrollSectionRef={scrollSectionRef}
                 />
             </Canvas>
         </div>
