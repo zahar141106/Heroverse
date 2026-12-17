@@ -1,0 +1,571 @@
+﻿@use '../abstracts/variables' as *;
+.character-page {
+    --character-accent: #f5c75e;
+    --character-accent-rgb: 245, 199, 94;
+}
+
+.character-page .section-kicker,
+.character-page .story-year,
+.character-page .universe-number,
+.character-page .legacy-year {
+    color: var(--character-accent);
+}
+
+.character-page .identity-card svg,
+.character-page .fact-feature-copy .section-kicker {
+    color: var(--character-accent);
+}
+
+.character-page .fact-feature {
+    position: relative;
+    min-width: 0;
+    min-height: 340px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        radial-gradient(circle at 25% 50%, rgba(var(--character-accent-rgb), 0.12), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+}
+
+.fact-feature-visual {
+    position: relative;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    color: var(--character-accent);
+
+    > svg {
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 0 25px rgba(var(--character-accent-rgb), 0.35));
+    }
+}
+
+.fact-feature-number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: rgba(255, 255, 255, 0.2);
+    font-family: $font-display;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.fact-feature-orbit {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(var(--character-accent-rgb), 0.25);
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        border: 1px solid rgba(var(--character-accent-rgb), 0.16);
+        border-radius: 50%;
+    }
+
+    &::before {
+        inset: 18px;
+    }
+
+    &::after {
+        inset: 38px;
+    }
+}
+
+.fact-feature-copy {
+    position: relative;
+    z-index: 1;
+
+    h3 {
+        margin: 15px 0;
+        font-family: $font-display;
+        font-size: clamp(30px, 4vw, 48px);
+        font-weight: 800;
+        line-height: 0.95;
+        text-transform: uppercase;
+    }
+
+    p {
+        max-width: 460px;
+        color: $color-muted;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+}
+
+.feature-section-heading {
+    max-width: 850px;
+    margin-bottom: 65px;
+}
+
+.character-feature-section {
+    background: #080b11;
+}
+
+.fact-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tony-composition {
+    --character-accent: #f5c75e;
+    --character-accent-rgb: 245, 199, 94;
+}
+
+.tony-identity-section {
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(245, 199, 94, 0.1), transparent 40%),
+        #0d0a0c;
+}
+
+.tony-identity-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.tony-identity-layout .identity-description {
+    max-width: 540px;
+    margin: 0;
+}
+
+.tony-genius-card {
+    min-height: 270px;
+    border-color: rgba(245, 199, 94, 0.22);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(245, 199, 94, 0.12), transparent 50%),
+        rgba(255, 255, 255, 0.025);
+}
+
+.tony-technology-section {
+    background:
+        radial-gradient(ellipse at 15% 30%, rgba(217, 68, 53, 0.12), transparent 40%),
+        radial-gradient(ellipse at 85% 70%, rgba(245, 199, 94, 0.1), transparent 42%),
+        #100b0d;
+}
+
+.tony-technology-section .reactor-feature {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(101, 207, 255, 0.14), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+
+    .fact-feature-visual {
+        color: #65cfff;
+    }
+
+    .fact-feature-orbit {
+        border-color: rgba(101, 207, 255, 0.3);
+
+        &::before,
+        &::after {
+            border-color: rgba(101, 207, 255, 0.18);
+        }
+    }
+
+    .fact-feature-copy .section-kicker {
+        color: #65cfff;
+    }
+}
+
+.tony-technology-section .industries-feature {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(245, 199, 94, 0.12), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+}
+
+.spider-composition {
+    --character-accent: #e34b4b;
+    --character-accent-rgb: 227, 75, 75;
+}
+
+.spider-composition .origin-section {
+    background:
+        radial-gradient(ellipse at 80% 50%, rgba(30, 95, 190, 0.16), transparent 42%),
+        radial-gradient(ellipse at 15% 75%, rgba(227, 75, 75, 0.16), transparent 40%),
+        linear-gradient(145deg, #090d17, #10101a);
+}
+
+.spider-composition .origin-visual {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(30, 95, 190, 0.2), transparent 45%),
+        linear-gradient(145deg, #101b2c, #090a12);
+
+    &::before {
+        border-color: rgba(227, 75, 75, 0.25);
+    }
+
+    &::after {
+        content: 'SPIDER-MAN';
+    }
+}
+
+.spider-composition .origin-visual .origin-number {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.spider-identity-section {
+    background:
+        radial-gradient(ellipse at 15% 30%, rgba(30, 95, 190, 0.17), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(227, 75, 75, 0.12), transparent 40%),
+        #080d17;
+}
+
+.spider-identity-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: 10%;
+}
+
+.spider-identity-heading h2 {
+    font-size: clamp(75px, 11vw, 150px);
+}
+
+.spider-identity-copy {
+    padding-bottom: 10px;
+
+    > p {
+        color: $color-muted;
+        font-size: 14px;
+        line-height: 2;
+    }
+}
+
+.spider-identity-stamp {
+    width: fit-content;
+    margin: 65px 0 0 auto;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(227, 75, 75, 0.3);
+    background: rgba(227, 75, 75, 0.045);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    svg {
+        color: #e34b4b;
+    }
+}
+
+.spider-abilities-section {
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(30, 95, 190, 0.17), transparent 42%),
+        linear-gradient(180deg, #0b1422, #090d16);
+}
+
+.spider-abilities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.spider-abilities-grid .fact-feature {
+    min-height: 390px;
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    gap: 20px;
+}
+
+.spider-abilities-grid .fact-feature-visual {
+    min-height: 180px;
+}
+
+.spider-power-feature {
+    background:
+        radial-gradient(circle at 50% 35%, rgba(30, 95, 190, 0.2), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.005));
+
+    .fact-feature-visual {
+        color: #65cfff;
+    }
+
+    .fact-feature-orbit {
+        border-color: rgba(101, 207, 255, 0.28);
+
+        &::before,
+        &::after {
+            border-color: rgba(101, 207, 255, 0.16);
+        }
+    }
+
+    .fact-feature-copy .section-kicker {
+        color: #65cfff;
+    }
+}
+
+.spider-sense-feature {
+    background:
+        radial-gradient(circle at 50% 35%, rgba(227, 75, 75, 0.18), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.005));
+}
+
+.spider-gadgets-section {
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(227, 75, 75, 0.12), transparent 45%),
+        radial-gradient(ellipse at 85% 50%, rgba(30, 95, 190, 0.15), transparent 45%),
+        #0c0d16;
+}
+
+.spider-gadgets-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 9%;
+}
+
+.spider-gadgets-visual {
+    position: relative;
+    min-height: 470px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        radial-gradient(circle at center, rgba(30, 95, 190, 0.17), transparent 50%),
+        #0b1220;
+    color: #65cfff;
+
+    > svg {
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 0 24px rgba(101, 207, 255, 0.4));
+    }
+
+    > span:last-child {
+        position: absolute;
+        bottom: 25px;
+        left: 25px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+.web-orbit {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(101, 207, 255, 0.22);
+    border-radius: 50%;
+}
+
+.web-orbit-one {
+    transform: rotate(0deg) scaleX(1);
+}
+
+.web-orbit-two {
+    transform: rotate(60deg) scaleX(0.7);
+}
+
+.web-orbit-three {
+    transform: rotate(-60deg) scaleX(0.7);
+}
+
+.spider-gadgets-copy > h2 {
+    margin-bottom: 45px;
+}
+
+.web-shooters-feature {
+    min-height: 250px;
+    padding: 25px;
+    grid-template-columns: 0.55fr 1fr;
+    gap: 20px;
+    background:
+        radial-gradient(circle at 15% 50%, rgba(101, 207, 255, 0.12), transparent 55%),
+        rgba(255, 255, 255, 0.025);
+
+    .fact-feature-visual {
+        min-height: 160px;
+        color: #65cfff;
+    }
+
+    .fact-feature-orbit {
+        width: 130px;
+        height: 130px;
+        border-color: rgba(101, 207, 255, 0.28);
+
+        &::before,
+        &::after {
+            border-color: rgba(101, 207, 255, 0.18);
+        }
+    }
+
+    .fact-feature-copy .section-kicker {
+        color: #65cfff;
+    }
+
+    .fact-feature-copy h3 {
+        font-size: 30px;
+    }
+
+    .fact-feature-copy p {
+        font-size: 12px;
+    }
+}
+
+.spider-composition .multiverse-section {
+    background:
+        radial-gradient(ellipse at 80% 25%, rgba(30, 95, 190, 0.18), transparent 42%),
+        radial-gradient(ellipse at 15% 80%, rgba(227, 75, 75, 0.1), transparent 40%),
+        linear-gradient(180deg, #101a2b, #0b101b);
+}
+
+.spider-composition .legacy-section {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(30, 95, 190, 0.18), transparent 48%),
+        radial-gradient(ellipse at 15% 75%, rgba(227, 75, 75, 0.16), transparent 40%),
+        linear-gradient(180deg, #0b101b, #101523, #080c14);
+}
+
+.spider-composition .comics-section {
+    background:
+        radial-gradient(ellipse at 15% 25%, rgba(227, 75, 75, 0.14), transparent 42%),
+        radial-gradient(ellipse at 85% 75%, rgba(30, 95, 190, 0.14), transparent 40%),
+        #0a0e17;
+}
+
+.spider-composition .identity-card:hover,
+.spider-composition .comic-card:hover {
+    border-color: rgba(227, 75, 75, 0.4);
+}
+
+.spider-composition .universe-item:hover {
+    background: rgba(30, 95, 190, 0.06);
+}
+
+.spider-composition .marvel-link {
+    border-color: rgba(227, 75, 75, 0.35);
+
+    svg {
+        color: #e34b4b;
+    }
+
+    &:hover {
+        border-color: #e34b4b;
+        background: rgba(227, 75, 75, 0.09);
+    }
+}
+
+@media (max-width: 1000px) {
+    .tony-identity-layout {
+        gap: 35px;
+    }
+
+    .fact-feature {
+        padding: 25px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .fact-feature-visual {
+        min-height: 170px;
+    }
+
+    .spider-gadgets-layout {
+        gap: 5%;
+    }
+
+    .spider-gadgets-visual {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 650px) {
+    .feature-section-heading {
+        margin-bottom: 40px;
+    }
+
+    .tony-identity-layout,
+    .fact-feature-grid,
+    .spider-identity-layout,
+    .spider-abilities-grid,
+    .spider-gadgets-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .tony-identity-layout .identity-description {
+        margin: 25px 0 0;
+    }
+
+    .tony-genius-card {
+        min-height: 230px;
+    }
+
+    .fact-feature {
+        min-height: 300px;
+        padding: 22px;
+        grid-template-columns: 1fr;
+    }
+
+    .fact-feature-visual {
+        min-height: 150px;
+    }
+
+    .fact-feature-orbit {
+        width: 145px;
+        height: 145px;
+    }
+
+    .fact-feature-copy h3 {
+        font-size: 34px;
+    }
+
+    .spider-identity-layout {
+        align-items: start;
+    }
+
+    .spider-identity-heading h2 {
+        font-size: clamp(65px, 16vw, 100px);
+    }
+
+    .spider-identity-copy {
+        padding: 0;
+    }
+
+    .spider-identity-stamp {
+        margin-top: 40px;
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+
+    .spider-abilities-grid .fact-feature {
+        min-height: 320px;
+    }
+
+    .spider-gadgets-visual {
+        min-height: 300px;
+    }
+
+    .web-orbit {
+        width: 220px;
+        height: 220px;
+    }
+
+    .web-shooters-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .web-shooters-feature .fact-feature-visual {
+        min-height: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .character-page .fact-feature,
+    .character-page .identity-card {
+        transition: none;
+    }
+}

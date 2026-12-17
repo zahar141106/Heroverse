@@ -1,0 +1,287 @@
+.catalog-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(217, 68, 53, 0.12), transparent 48%),
+        #08070a;
+
+    .catalog-main {
+        width: min(1440px, calc(100% - 100px));
+        margin: 0 auto;
+        padding: 150px 0 120px;
+        flex: 1;
+    }
+
+    .catalog-heading {
+        max-width: 760px;
+        margin-bottom: 70px;
+
+        .catalog-eyebrow {
+            display: block;
+            margin-bottom: 18px;
+            color: #f5c75e;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+        }
+
+        h1 {
+            margin: 0;
+            color: #f3f5f8;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(58px, 9vw, 112px);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.035em;
+        }
+
+        p {
+            max-width: 520px;
+            margin-top: 25px;
+            color: #858b96;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+    }
+
+    .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .catalog-card {
+        position: relative;
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(15, 13, 16, 0.82);
+        color: inherit;
+        text-decoration: none;
+        transition:
+            border-color 0.35s ease,
+            transform 0.35s ease,
+            background 0.35s ease;
+
+        &:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 199, 94, 0.5);
+            background: rgba(25, 17, 18, 0.96);
+
+            .catalog-card-visual img {
+                transform: scale(1.045);
+            }
+
+            .catalog-card-arrow {
+                color: #f5c75e;
+                transform: translate(3px, -3px);
+            }
+
+            .catalog-card-action {
+                color: #f5c75e;
+            }
+        }
+    }
+
+    .catalog-card-visual {
+        position: relative;
+        height: 390px;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 50% 45%, rgba(217, 68, 53, 0.2), transparent 55%),
+            #0d0a0c;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            transition: transform 0.7s ease;
+        }
+    }
+
+    .catalog-card-placeholder {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+
+        span {
+            position: absolute;
+            top: 24px;
+            left: 26px;
+            color: rgba(245, 199, 94, 0.7);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+        }
+
+        strong {
+            color: rgba(245, 199, 94, 0.75);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(100px, 18vw, 190px);
+            font-weight: 800;
+            line-height: 1;
+            text-shadow: 0 0 70px rgba(217, 68, 53, 0.28);
+        }
+    }
+
+    .catalog-card-number {
+        position: absolute;
+        right: 24px;
+        bottom: 20px;
+        color: rgba(255, 255, 255, 0.55);
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+    }
+
+    .catalog-card-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 26px 28px 12px;
+
+        > div > span {
+            color: #f5c75e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin-top: 8px;
+            color: #f3f5f8;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+    }
+
+    .catalog-card-arrow {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 50%;
+        color: #f3f5f8;
+        transition:
+            color 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    .catalog-card-action {
+        display: block;
+        padding: 12px 28px 26px;
+        color: #858b96;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        transition: color 0.3s ease;
+    }
+
+    .catalog-status {
+        padding: 60px 0;
+        color: #858b96;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-align: center;
+    }
+
+    .footer {
+        margin-top: auto;
+    }
+}
+
+.comic-cover-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(217, 68, 53, 0.22), transparent 60%),
+        linear-gradient(145deg, #1a1012, #09080b);
+    text-align: center;
+
+    span {
+        color: #f5c75e;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+    }
+
+    strong {
+        color: #f3f5f8;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(20px, 2.4vw, 30px);
+        font-weight: 800;
+        line-height: 1.1;
+        text-transform: uppercase;
+    }
+
+    small {
+        color: #858b96;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+}
+
+@media (max-width: 900px) {
+    .catalog-page {
+        .catalog-main {
+            width: min(100% - 48px, 680px);
+            padding-top: 120px;
+        }
+
+        .catalog-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .catalog-card-visual {
+            height: 420px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .catalog-page {
+        .catalog-main {
+            width: calc(100% - 36px);
+            padding-top: 105px;
+            padding-bottom: 70px;
+        }
+
+        .catalog-heading {
+            margin-bottom: 42px;
+
+            p {
+                font-size: 13px;
+            }
+        }
+
+        .catalog-card-visual {
+            height: 310px;
+        }
+
+        .catalog-card-info {
+            padding: 22px 20px 10px;
+        }
+
+        .catalog-card-action {
+            padding: 10px 20px 22px;
+        }
+    }
+}

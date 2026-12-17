@@ -6,8 +6,8 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import { gsap } from 'gsap'
 import * as THREE from 'three'
 
-function CharacterModel({ onReady, modelRef }) {
-    const { scene } = useGLTF('/models/iron-man/iron-man.glb')
+function CharacterModel({ modelPath, onReady, modelRef }) {
+    const { scene } = useGLTF(modelPath)
     const { gl, scene: worldScene, camera } = useThree()
 
     const model = useMemo(() => {
@@ -48,7 +48,7 @@ function CharacterModel({ onReady, modelRef }) {
     return <primitive ref={modelRef} object={model} />
 }
 
-function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSectionRef }) {
+function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSectionRef, modelPath }) {
     const ambientRef = useRef()
     const keyLightRef = useRef()
     const fillLightRef = useRef()
@@ -195,6 +195,7 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
 
             <Suspense fallback={null}>
                 <CharacterModel
+                    modelPath={modelPath}
                     modelRef={modelRef}
                     onReady={onModelReady}
                 />
@@ -225,7 +226,12 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
     )
 }
 
-function CharacterViewer({ resetSignal, onReady, scrollSectionRef }) {
+function CharacterViewer({
+    modelPath = '/models/iron-man/iron-man.glb',
+    resetSignal,
+    onReady,
+    scrollSectionRef
+}) {
     const controlsRef = useRef()
     const onReadyRef = useRef(onReady)
     const [modelReady, setModelReady] = useState(false)
@@ -264,6 +270,7 @@ function CharacterViewer({ resetSignal, onReady, scrollSectionRef }) {
                     modelReady={modelReady}
                     onModelReady={handleModelReady}
                     scrollSectionRef={scrollSectionRef}
+                    modelPath={modelPath}
                 />
             </Canvas>
         </div>
@@ -271,5 +278,7 @@ function CharacterViewer({ resetSignal, onReady, scrollSectionRef }) {
 }
 
 useGLTF.preload('/models/iron-man/iron-man.glb')
+useGLTF.preload('/models/spider-man/spider-man.glb')
 
 export default CharacterViewer
+    
