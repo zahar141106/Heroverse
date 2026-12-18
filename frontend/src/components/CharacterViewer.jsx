@@ -35,7 +35,7 @@ function CharacterModel({ modelPath, onReady, modelRef }) {
         let cancelled = false
 
         gl.compileAsync(worldScene, camera)
-            .catch(() => {})
+            .catch(() => { })
             .finally(() => {
                 if (!cancelled) onReady()
             })
@@ -48,7 +48,14 @@ function CharacterModel({ modelPath, onReady, modelRef }) {
     return <primitive ref={modelRef} object={model} />
 }
 
-function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSectionRef, modelPath }) {
+function Scene({
+    controlsRef,
+    resetSignal,
+    modelReady,
+    onModelReady,
+    scrollSectionRef,
+    modelPath
+}) {
     const ambientRef = useRef()
     const keyLightRef = useRef()
     const fillLightRef = useRef()
@@ -98,6 +105,15 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
 
             const rect = canvas.getBoundingClientRect()
 
+            if (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ) {
+                return
+            }
+
             const pointer = new THREE.Vector2(
                 ((event.clientX - rect.left) / rect.width) * 2 - 1,
                 -((event.clientY - rect.top) / rect.height) * 2 + 1
@@ -130,10 +146,13 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
             controls.update()
         }
 
-        canvas.addEventListener('wheel', handleWheel, { passive: false })
+        window.addEventListener('wheel', handleWheel, {
+            passive: false,
+            capture: true
+        })
 
         return () => {
-            canvas.removeEventListener('wheel', handleWheel)
+            window.removeEventListener('wheel', handleWheel, true)
         }
     }, [gl, camera, raycaster, controlsRef])
 
@@ -144,15 +163,21 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
     }, [resetSignal, controlsRef])
 
     useFrame((_, delta) => {
+        if (modelPath.includes('spider-man')) return
+
         const section = scrollSectionRef.current
         const controls = controlsRef.current
 
         if (!section || !controls) return
 
-        const scrollRange = section.offsetHeight - window.innerHeight
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY
+        const scrollRange = Math.max(
+            section.offsetHeight - window.innerHeight,
+            1
+        )
 
         const progress = THREE.MathUtils.clamp(
-            (window.scrollY - section.offsetTop) / Math.max(scrollRange, 1),
+            (window.scrollY - sectionTop) / scrollRange,
             0,
             1
         )
@@ -174,18 +199,21 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
     return (
         <>
             <ambientLight ref={ambientRef} intensity={0.015} />
+
             <directionalLight
                 ref={keyLightRef}
                 position={[2, 4, 5]}
                 intensity={0}
                 color="#fff"
             />
+
             <directionalLight
                 ref={fillLightRef}
                 position={[-4, 2, 3]}
                 intensity={0}
                 color="#c5d8f5"
             />
+
             <directionalLight
                 ref={rimLightRef}
                 position={[0, 2.55, 2.8]}
@@ -203,7 +231,7 @@ function Scene({ controlsRef, resetSignal, modelReady, onModelReady, scrollSecti
 
             <OrbitControls
                 ref={controlsRef}
-                target={[0, 2.55, 0]}
+                target={[0, modelPath.includes('spider-man') ? 1.5 : 2.55, 0]}
                 enableDamping
                 dampingFactor={0.08}
                 enablePan={false}
@@ -281,4 +309,3 @@ useGLTF.preload('/models/iron-man/iron-man.glb')
 useGLTF.preload('/models/spider-man/spider-man.glb')
 
 export default CharacterViewer
-    

@@ -1701,3 +1701,102 @@
         transition: none;
     }
 }
+
+.spider-page .character-stage {
+    position: sticky;
+    top: 0;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(35, 57, 83, 0.22), transparent 55%),
+        linear-gradient(160deg, #080b12 0%, #101b2a 55%, #090d15 100%);
+}
+
+.spider-composition .origin-section {
+    background:
+        linear-gradient(180deg, #090d15 0%, #0c1420 180px, #101722 100%),
+        linear-gradient(145deg, #101722, #0b111b);
+}
+
+.spider-composition .origin-visual {
+    background:
+        linear-gradient(145deg, #17253a, #101722 65%, #301a20);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.spider-composition .spider-identity-section {
+    background:
+        linear-gradient(135deg, #111b2b, #0c111b 60%, #17151b);
+}
+
+.spider-composition .spider-abilities-section {
+    background: linear-gradient(180deg, #111a28, #0b111b);
+}
+
+.spider-composition .spider-power-feature {
+    background: linear-gradient(145deg, rgba(30, 95, 190, 0.13), rgba(255, 255, 255, 0.025));
+}
+
+.spider-composition .spider-sense-feature {
+    background: linear-gradient(145deg, rgba(227, 75, 75, 0.12), rgba(255, 255, 255, 0.025));
+}
+
+.spider-composition .spider-gadgets-section {
+    background: linear-gradient(145deg, #111a28, #17151b);
+}
+
+.spider-composition .spider-gadgets-visual {
+    background:
+        linear-gradient(145deg, rgba(30, 95, 190, 0.12), rgba(227, 75, 75, 0.08)),
+        #101722;
+}
+
+.spider-composition .web-orbit {
+    width: 300px;
+    height: 300px;
+    border: 0;
+    border-radius: 50%;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 14deg,
+            rgba(190, 210, 235, 0.22) 14.5deg 15deg
+        ),
+        repeating-radial-gradient(
+            circle,
+            transparent 0 27px,
+            rgba(190, 210, 235, 0.2) 28px 29px
+        );
+    mask: radial-gradient(circle, transparent 0 7%, #000 9% 72%, transparent 74%);
+}
+
+.spider-composition .web-orbit-two,
+.spider-composition .web-orbit-three {
+    display: none;
+}
+
+.spider-composition .multiverse-section {
+    background: linear-gradient(160deg, #111a28, #0b111b);
+}
+
+.spider-composition .legacy-section {
+    background: linear-gradient(160deg, #111b2a, #17151b 65%, #0b111b);
+}
+
+.spider-composition .comics-section {
+    background: linear-gradient(145deg, #17151b, #0d1420);
+}
+
+@media (max-width: 700px) {
+    .spider-page .character-scroll-section {
+        height: 160svh;
+    }
+
+    .spider-page .character-stage {
+        height: 100svh;
+        min-height: 500px;
+    }
+
+    .spider-composition .web-orbit {
+        width: 230px;
+        height: 230px;
+    }
+}
