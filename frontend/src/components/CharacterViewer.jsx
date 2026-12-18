@@ -265,12 +265,14 @@ function CharacterViewer({
     const onReadyRef = useRef(onReady)
     const [modelReady, setModelReady] = useState(false)
 
+    const isSpiderMan = modelPath.includes('spider-man')
+
     const resolvedModelPath = useMemo(() => {
-        if (!modelPath.includes('spider-man')) return modelPath
+        if (!isSpiderMan) return modelPath
 
         const separator = modelPath.includes('?') ? '&' : '?'
         return `${modelPath}${separator}v=3`
-    }, [modelPath])
+    }, [modelPath, isSpiderMan])
 
     useEffect(() => {
         onReadyRef.current = onReady
@@ -285,7 +287,7 @@ function CharacterViewer({
         <div className="character-viewer">
             <Canvas
                 camera={{
-                    position: [0, 2.15, 2.8],
+                    position: isSpiderMan ? [0, 2.15, 10] : [0, 2.15, 2.8],
                     fov: 24,
                     near: 0.1,
                     far: 100

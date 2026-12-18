@@ -1800,3 +1800,507 @@
         height: 230px;
     }
 }
+
+
+.spider-page {
+    --spider-red: #ed2939;
+    --spider-blue: #1261b0;
+    --spider-yellow: #ffdc45;
+    --spider-ink: #080b14;
+    --spider-paper: #f4f0e8;
+}
+
+.spider-page .header {
+    border-bottom: 2px solid var(--spider-red);
+    background: linear-gradient(180deg, rgba(5, 8, 17, 0.96), rgba(5, 8, 17, 0.45));
+}
+
+.spider-page .logo span {
+    color: var(--spider-red);
+}
+
+.spider-page .header-indicator {
+    background: var(--spider-red);
+    box-shadow: 0 0 14px rgba(237, 41, 57, 0.9);
+}
+
+.spider-page .character-stage {
+    background:
+        radial-gradient(circle at 72% 45%, rgba(18, 97, 176, 0.35), transparent 38%),
+        radial-gradient(circle at 20% 75%, rgba(237, 41, 57, 0.22), transparent 42%),
+        linear-gradient(145deg, #080b14, #101c31 55%, #090b13);
+}
+
+.spider-page .character-stage::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.13;
+    background-image: radial-gradient(#dce8f8 1.2px, transparent 1.2px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(110deg, #000, transparent 65%);
+}
+
+.spider-page .character-stage::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    right: -8%;
+    bottom: -34%;
+    width: 65%;
+    height: 75%;
+    pointer-events: none;
+    border: 2px solid rgba(237, 41, 57, 0.22);
+    transform: rotate(-24deg);
+}
+
+.spider-page .stage-vignette {
+    background:
+        linear-gradient(115deg, rgba(237, 41, 57, 0.08), transparent 35%),
+        radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.spider-page .stage-label {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 800;
+}
+
+.spider-page .stage-label span:last-child {
+    padding: 9px 13px;
+    color: #fff;
+    background: var(--spider-red);
+    transform: skew(-9deg);
+}
+
+.spider-page .hero-heading {
+    left: 7%;
+    padding: 28px 34px 32px;
+    border-left: 7px solid var(--spider-red);
+    background: linear-gradient(90deg, rgba(5, 8, 17, 0.84), rgba(5, 8, 17, 0.35), transparent);
+}
+
+.spider-page .hero-heading::before {
+    content: 'YOUR FRIENDLY NEIGHBORHOOD';
+    display: block;
+    margin-bottom: 16px;
+    color: var(--spider-yellow);
+    font-family: $font-display;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.spider-page .hero-heading .hero-eyebrow {
+    color: #78baff;
+    font-weight: 800;
+}
+
+.spider-page .hero-heading h1 {
+    color: #fff;
+    text-shadow: 5px 5px 0 var(--spider-red), 9px 9px 0 rgba(0, 0, 0, 0.55);
+    letter-spacing: -7px;
+}
+
+.spider-page .hero-heading h1 span {
+    color: var(--spider-yellow);
+    -webkit-text-stroke: 0;
+}
+
+.spider-page .hero-heading p {
+    display: inline-block;
+    margin-top: 27px;
+    padding: 11px 15px;
+    color: #10131c;
+    background: var(--spider-yellow);
+    font-weight: 900;
+    letter-spacing: 2px;
+    transform: skew(-7deg);
+}
+
+.spider-page .stage-controls {
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(5, 8, 17, 0.8);
+}
+
+.spider-page .reset-button {
+    border: 2px solid var(--spider-red);
+    color: #fff;
+}
+
+.spider-page .reset-button:hover {
+    background: var(--spider-red);
+}
+
+.spider-page .stage-bottom {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 800;
+}
+
+.spider-page .scroll-indicator {
+    color: var(--spider-yellow);
+    font-weight: 900;
+}
+
+.spider-composition .story-section {
+    position: relative;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.spider-composition .section-index {
+    color: var(--spider-yellow);
+    font-weight: 900;
+}
+
+.spider-composition .section-kicker {
+    display: inline-block;
+    padding: 8px 13px;
+    color: #fff;
+    background: var(--spider-red);
+    font-weight: 900;
+    letter-spacing: 2px;
+    transform: skew(-7deg);
+}
+
+.spider-composition .story-section h2 {
+    color: #fff;
+    text-shadow: 4px 4px 0 rgba(18, 97, 176, 0.55);
+    letter-spacing: -3px;
+}
+
+.spider-composition .story-section h2 span {
+    color: var(--spider-yellow);
+    -webkit-text-stroke: 0;
+}
+
+.spider-composition .origin-section {
+    background:
+        radial-gradient(#ffffff 0.8px, transparent 0.8px),
+        linear-gradient(135deg, #111e34, #101522 55%, #28121b);
+    background-size: 9px 9px, auto;
+}
+
+.spider-composition .origin-visual {
+    border: 3px solid #fff;
+    box-shadow: 10px 10px 0 var(--spider-red), 18px 18px 0 var(--spider-blue);
+    background:
+        radial-gradient(circle at 50% 40%, rgba(18, 97, 176, 0.55), transparent 48%),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.035) 19px 20px),
+        #101522;
+}
+
+.spider-composition .origin-visual::before {
+    border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.spider-composition .origin-visual::after {
+    color: rgba(255, 255, 255, 0.1);
+    font-style: italic;
+    text-shadow: 3px 3px 0 rgba(237, 41, 57, 0.35);
+}
+
+.spider-composition .origin-number {
+    color: var(--spider-yellow);
+    text-shadow: 5px 5px 0 var(--spider-red);
+}
+
+.spider-composition .comic-reference,
+.spider-composition .spider-identity-stamp {
+    border: 2px solid var(--spider-red);
+    background: rgba(237, 41, 57, 0.08);
+    box-shadow: 5px 5px 0 rgba(18, 97, 176, 0.35);
+}
+
+.spider-composition .spider-identity-section {
+    background:
+        radial-gradient(#fff 0.8px, transparent 0.8px),
+        linear-gradient(120deg, #101e34, #0b101b 65%, #25121b);
+    background-size: 10px 10px, auto;
+}
+
+.spider-composition .spider-identity-heading h2 {
+    text-shadow: 5px 5px 0 var(--spider-red);
+}
+
+.spider-composition .spider-identity-stamp {
+    color: #fff;
+    font-weight: 900;
+}
+
+.spider-composition .fact-feature,
+.spider-composition .identity-card {
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.4);
+}
+
+.spider-composition .identity-card {
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #172d4c, #101522);
+    background-size: 8px 8px, auto;
+}
+
+.spider-composition .identity-card h3,
+.spider-composition .fact-feature-copy h3 {
+    color: #fff;
+    text-shadow: 2px 2px 0 rgba(237, 41, 57, 0.6);
+}
+
+.spider-composition .identity-card:hover {
+    transform: translate(-4px, -7px) rotate(-1deg);
+    border-color: var(--spider-yellow);
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #1a3b65, #101522);
+    background-size: 8px 8px, auto;
+}
+
+.spider-composition .spider-abilities-section {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(18, 97, 176, 0.35), transparent 40%),
+        linear-gradient(145deg, #0b1425, #17101a);
+}
+
+.spider-composition .spider-power-feature {
+    border-color: var(--spider-blue);
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #123b70, #0b1425);
+    background-size: 8px 8px, auto;
+}
+
+.spider-composition .spider-sense-feature {
+    border-color: var(--spider-red);
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #6d1925, #180e18);
+    background-size: 8px 8px, auto;
+}
+
+.spider-composition .fact-feature-visual {
+    color: var(--spider-yellow);
+}
+
+.spider-composition .fact-feature-orbit {
+    border: 2px solid rgba(255, 220, 69, 0.4);
+}
+
+.spider-composition .spider-gadgets-section {
+    background:
+        radial-gradient(circle at 15% 30%, rgba(237, 41, 57, 0.2), transparent 35%),
+        linear-gradient(135deg, #101d31, #0b101a 65%, #25121a);
+}
+
+.spider-composition .spider-gadgets-visual {
+    border: 3px solid #fff;
+    box-shadow: 9px 9px 0 var(--spider-blue);
+    background:
+        radial-gradient(#fff 0.8px, transparent 0.8px),
+        linear-gradient(145deg, #173b69, #101522);
+    background-size: 9px 9px, auto;
+}
+
+.spider-composition .web-shooters-feature {
+    border: 2px solid var(--spider-yellow);
+    background: linear-gradient(145deg, #173b69, #101522);
+}
+
+.spider-composition .multiverse-section {
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #101e34, #0b101b);
+    background-size: 10px 10px, auto;
+}
+
+.spider-composition .universe-list {
+    border-top: 3px solid var(--spider-red);
+}
+
+.spider-composition .universe-item {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.spider-composition .universe-number {
+    color: var(--spider-yellow);
+    text-shadow: 3px 3px 0 var(--spider-red);
+}
+
+.spider-composition .universe-item:hover {
+    background: rgba(18, 97, 176, 0.18);
+}
+
+.spider-composition .legacy-section {
+    background:
+        radial-gradient(circle at center, rgba(18, 97, 176, 0.35), transparent 55%),
+        linear-gradient(145deg, #101e34, #24121b);
+}
+
+.spider-composition .legacy-content h2 {
+    text-shadow: 6px 6px 0 var(--spider-red), 10px 10px 0 rgba(0, 0, 0, 0.45);
+}
+
+.spider-composition .legacy-year {
+    color: var(--spider-yellow);
+    text-shadow: 4px 4px 0 var(--spider-red);
+}
+
+.spider-composition .legacy-note {
+    border: 2px solid var(--spider-yellow);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.spider-composition .comics-section {
+    background:
+        radial-gradient(#fff 0.7px, transparent 0.7px),
+        linear-gradient(145deg, #17101a, #101b30);
+    background-size: 9px 9px, auto;
+}
+
+.spider-composition .comic-card {
+    border: 3px solid #f4f0e8;
+    background: #f4f0e8;
+    color: #101522;
+    box-shadow: 7px 7px 0 var(--spider-red);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.spider-composition .comic-card:nth-child(even) {
+    box-shadow: 7px 7px 0 var(--spider-blue);
+}
+
+.spider-composition .comic-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    border-color: var(--spider-yellow);
+    box-shadow: 10px 12px 0 var(--spider-red);
+}
+
+.spider-composition .comic-cover {
+    border-bottom: 3px solid #101522;
+    background:
+        radial-gradient(#fff 1px, transparent 1px),
+        linear-gradient(145deg, #174c83, #8f182b);
+    background-size: 8px 8px, auto;
+}
+
+.spider-composition .comic-cover::after {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.spider-composition .comic-cover > span {
+    padding: 7px 10px;
+    color: #101522;
+    background: var(--spider-yellow);
+    font-weight: 900;
+}
+
+.spider-composition .comic-info {
+    color: #101522;
+}
+
+.spider-composition .comic-info > span {
+    color: #c51e32;
+    font-weight: 900;
+}
+
+.spider-composition .comic-info h3 {
+    color: #101522;
+    font-weight: 900;
+}
+
+.spider-composition .comic-info p {
+    color: #454b56;
+}
+
+.spider-composition .comic-footer {
+    border-color: rgba(16, 21, 34, 0.2);
+    color: #303746;
+    font-weight: 800;
+}
+
+.spider-composition .comic-footer svg {
+    color: #c51e32;
+}
+
+.spider-composition .marvel-link {
+    border: 2px solid var(--spider-yellow);
+    color: #101522;
+    background: var(--spider-yellow);
+    font-weight: 900;
+    box-shadow: 6px 6px 0 var(--spider-red);
+}
+
+.spider-composition .marvel-link svg {
+    color: #101522;
+}
+
+.spider-composition .marvel-link:hover {
+    color: #fff;
+    background: var(--spider-red);
+    border-color: var(--spider-red);
+}
+
+.spider-page .footer {
+    border-top: 3px solid var(--spider-red);
+    background: #070a12;
+}
+
+@media (max-width: 650px) {
+    .spider-page .hero-heading {
+        left: 5%;
+        right: 5%;
+        padding: 18px 15px;
+        border-left-width: 5px;
+    }
+
+    .spider-page .hero-heading::before {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .spider-page .hero-heading h1 {
+        text-shadow: 3px 3px 0 var(--spider-red);
+        letter-spacing: -3px;
+    }
+
+    .spider-page .hero-heading p {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .spider-composition .origin-visual {
+        box-shadow: 5px 5px 0 var(--spider-red), 9px 9px 0 var(--spider-blue);
+    }
+
+    .spider-composition .comic-card {
+        box-shadow: 4px 4px 0 var(--spider-red);
+    }
+
+    .spider-composition .comic-card:nth-child(even) {
+        box-shadow: 4px 4px 0 var(--spider-blue);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spider-composition .comic-card,
+    .spider-composition .identity-card {
+        transition: none;
+    }
+}
+.spider-page .character-stage::before {
+    opacity: 0.045;
+}
+
+.spider-composition .origin-section,
+.spider-composition .spider-identity-section,
+.spider-composition .identity-card,
+.spider-composition .identity-card:hover,
+.spider-composition .spider-power-feature,
+.spider-composition .spider-sense-feature,
+.spider-composition .spider-gadgets-visual,
+.spider-composition .multiverse-section,
+.spider-composition .comics-section,
+.spider-composition .comic-cover {
+    background-blend-mode: soft-light, normal;
+}
