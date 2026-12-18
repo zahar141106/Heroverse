@@ -223,6 +223,7 @@ function Scene({
 
             <Suspense fallback={null}>
                 <CharacterModel
+                    key={modelPath}
                     modelPath={modelPath}
                     modelRef={modelRef}
                     onReady={onModelReady}
@@ -264,6 +265,13 @@ function CharacterViewer({
     const onReadyRef = useRef(onReady)
     const [modelReady, setModelReady] = useState(false)
 
+    const resolvedModelPath = useMemo(() => {
+        if (!modelPath.includes('spider-man')) return modelPath
+
+        const separator = modelPath.includes('?') ? '&' : '?'
+        return `${modelPath}${separator}v=3`
+    }, [modelPath])
+
     useEffect(() => {
         onReadyRef.current = onReady
     }, [onReady])
@@ -298,7 +306,7 @@ function CharacterViewer({
                     modelReady={modelReady}
                     onModelReady={handleModelReady}
                     scrollSectionRef={scrollSectionRef}
-                    modelPath={modelPath}
+                    modelPath={resolvedModelPath}
                 />
             </Canvas>
         </div>
@@ -306,6 +314,6 @@ function CharacterViewer({
 }
 
 useGLTF.preload('/models/iron-man/iron-man.glb')
-useGLTF.preload('/models/spider-man/spider-man.glb')
+useGLTF.preload('/models/spider-man/spider-man.glb?v=3')
 
 export default CharacterViewer
