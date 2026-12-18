@@ -65,6 +65,28 @@ function Scene({
 
     const { gl, camera } = useThree()
 
+    const isSpiderMan = modelPath.includes('spider-man')
+    const initialTargetY = isSpiderMan ? 1.5 : 2.55
+    const initialCameraPosition = useMemo(
+        () => new THREE.Vector3(
+            0,
+            2.15,
+            isSpiderMan ? 10 : 2.8
+        ),
+        [isSpiderMan]
+    )
+
+    const resetCamera = useCallback(() => {
+        const controls = controlsRef.current
+
+        if (!controls) return
+
+        camera.position.copy(initialCameraPosition)
+        controls.target.set(0, initialTargetY, 0)
+        controls.update()
+        controls.saveState()
+    }, [camera, controlsRef, initialCameraPosition, initialTargetY])
+
     useEffect(() => {
         if (!modelReady) return
 
@@ -158,12 +180,12 @@ function Scene({
 
     useEffect(() => {
         if (resetSignal > 0) {
-            controlsRef.current?.reset()
+            resetCamera()
         }
-    }, [resetSignal, controlsRef])
+    }, [resetSignal, resetCamera])
 
     useFrame((_, delta) => {
-        if (modelPath.includes('spider-man')) return
+        if (isSpiderMan) return
 
         const section = scrollSectionRef.current
         const controls = controlsRef.current
@@ -232,7 +254,7 @@ function Scene({
 
             <OrbitControls
                 ref={controlsRef}
-                target={[0, modelPath.includes('spider-man') ? 1.5 : 2.55, 0]}
+                target={[0, initialTargetY, 0]}
                 enableDamping
                 dampingFactor={0.08}
                 enablePan={false}
