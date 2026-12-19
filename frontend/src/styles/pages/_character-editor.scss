@@ -1,0 +1,435 @@
+@use '../abstracts/variables' as *;
+
+.character-editor-page {
+    min-height: 100vh;
+    background: $color-background;
+    color: $color-text;
+    padding-bottom: 80px;
+
+    .character-editor-header {
+        position: relative;
+        z-index: 2;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(8, 11, 17, 0.92);
+    }
+
+    .character-editor-header-inner {
+        width: min(1440px, calc(100% - 64px));
+        min-height: 76px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .logo {
+        color: $color-text;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+
+        span {
+            color: $color-accent;
+        }
+    }
+
+    .character-editor-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 7px;
+        background: transparent;
+        color: $color-text;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            border-color: $color-accent;
+            color: $color-accent;
+        }
+    }
+
+    .character-editor-main {
+        width: min(1100px, calc(100% - 64px));
+        margin: 0 auto;
+        padding-top: 58px;
+    }
+
+    .character-editor-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 34px;
+
+        h1 {
+            margin: 12px 0 8px;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1;
+            letter-spacing: -0.035em;
+        }
+
+        p {
+            margin: 0;
+            color: $color-muted;
+            font-size: 14px;
+        }
+    }
+
+    .character-editor-eyebrow {
+        color: $color-accent;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+    }
+
+    .character-editor-id {
+        flex-shrink: 0;
+        padding: 8px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        color: $color-muted;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+    }
+
+    .character-editor-message {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 13px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 7px;
+        font-size: 13px;
+
+        &.is-success {
+            border-color: rgba(70, 190, 130, 0.3);
+            background: rgba(70, 190, 130, 0.08);
+            color: #75d6a5;
+        }
+
+        &.is-error {
+            border-color: rgba(255, 90, 90, 0.3);
+            background: rgba(255, 90, 90, 0.08);
+            color: #ff8989;
+        }
+    }
+
+    .character-editor-panel {
+        margin-bottom: 18px;
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 10px;
+        background: $color-surface;
+    }
+
+    .character-editor-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        color: $color-accent;
+
+        > div {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        h2 {
+            margin: 0;
+            color: $color-text;
+            font-size: 18px;
+            font-weight: 650;
+        }
+    }
+
+    .character-editor-section-index {
+        color: $color-accent;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .character-editor-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .character-editor-field {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+
+        > span {
+            color: $color-muted;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            outline: none;
+            background: rgba(5, 8, 13, 0.7);
+            color: $color-text;
+            font: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:focus {
+                border-color: $color-accent;
+                box-shadow: 0 0 0 3px rgba(101, 207, 255, 0.09);
+            }
+
+            &::placeholder {
+                color: rgba(160, 169, 183, 0.55);
+            }
+        }
+
+        input,
+        select {
+            height: 45px;
+            padding: 0 13px;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        textarea {
+            min-height: 150px;
+            padding: 13px;
+            resize: vertical;
+            line-height: 1.65;
+        }
+
+        &.is-full {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .character-editor-language-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 23px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            background: transparent;
+            color: $color-muted;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover,
+            &.is-active {
+                border-color: rgba(101, 207, 255, 0.5);
+                background: rgba(101, 207, 255, 0.08);
+                color: $color-accent;
+            }
+        }
+    }
+
+    .character-editor-assets {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .character-editor-asset {
+        min-width: 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 17px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 7px;
+        background: rgba(5, 8, 13, 0.35);
+
+        > div:last-child {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        strong {
+            color: $color-text;
+            font-size: 13px;
+        }
+
+        span,
+        small {
+            color: $color-muted;
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        small {
+            color: $color-accent;
+            opacity: 0.8;
+        }
+    }
+
+    .character-editor-asset-icon {
+        flex-shrink: 0;
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid rgba(101, 207, 255, 0.2);
+        border-radius: 7px;
+        background: rgba(101, 207, 255, 0.07);
+        color: $color-accent;
+    }
+
+    .character-editor-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 24px;
+
+        button {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 18px;
+            border-radius: 6px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:disabled {
+                opacity: 0.55;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .character-editor-cancel {
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: transparent;
+        color: $color-muted;
+
+        &:hover:not(:disabled) {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: $color-text;
+        }
+    }
+
+    .character-editor-save {
+        border: 1px solid $color-accent;
+        background: $color-accent;
+        color: #06111a;
+
+        &:hover:not(:disabled) {
+            box-shadow: 0 0 22px rgba(101, 207, 255, 0.2);
+            transform: translateY(-1px);
+        }
+    }
+
+    .character-editor-status {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        color: $color-muted;
+        text-align: center;
+
+        p {
+            max-width: 420px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 6px;
+            background: transparent;
+            color: $color-text;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        &.is-error {
+            color: #ff8989;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .character-editor-header-inner,
+        .character-editor-main {
+            width: calc(100% - 32px);
+        }
+
+        .character-editor-header-inner {
+            min-height: 66px;
+        }
+
+        .character-editor-main {
+            padding-top: 38px;
+        }
+
+        .character-editor-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .character-editor-panel {
+            padding: 19px 16px;
+        }
+
+        .character-editor-fields,
+        .character-editor-assets {
+            grid-template-columns: 1fr;
+        }
+
+        .character-editor-field.is-full {
+            grid-column: auto;
+        }
+
+        .character-editor-actions {
+            flex-direction: column-reverse;
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}

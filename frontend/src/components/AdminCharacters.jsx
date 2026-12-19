@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
     ArrowLeft,
@@ -11,8 +10,10 @@ import {
     Trash2,
     X,
     Check,
-    AlertCircle
+    AlertCircle,
+    Pencil
 } from 'lucide-react'
+import CharacterEditor from './CharacterEditor'
 
 const API_URL = '/api'
 
@@ -43,6 +44,7 @@ const translations = {
         modelMissing: '3D-модель не добавлена',
         imageReady: 'Обложка добавлена',
         imageMissing: 'Обложка отсутствует',
+        edit: 'Редактировать',
         delete: 'Удалить',
         deleteConfirm: 'Удалить персонажа? Это действие нельзя отменить.',
         empty: 'Персонажи не найдены',
@@ -90,6 +92,7 @@ const translations = {
         modelMissing: 'No 3D model',
         imageReady: 'Cover added',
         imageMissing: 'No cover',
+        edit: 'Edit',
         delete: 'Delete',
         deleteConfirm: 'Delete this character? This action cannot be undone.',
         empty: 'No characters found',
@@ -140,6 +143,7 @@ function getErrorMessage(data, fallback) {
 
 export default function AdminCharacters({ language = 'ru' }) {
     const t = translations[language] || translations.ru
+    const editId = new URLSearchParams(window.location.search).get('edit')
 
     const [access, setAccess] = useState('loading')
     const [csrfToken, setCsrfToken] = useState('')
@@ -461,8 +465,24 @@ export default function AdminCharacters({ language = 'ru' }) {
         }
     }
 
+    function handleEdit(character) {
+        window.location.href = `/admin/characters?edit=${character.id}`
+    }
+
     function handleBack() {
         window.location.href = '/'
+    }
+
+    if (editId && access !== 'unauthorized' && access !== 'forbidden' && access !== 'error') {
+        return (
+            <CharacterEditor
+                characterId={editId}
+                language={language}
+                onClose={() => {
+                    window.location.href = '/admin/characters'
+                }}
+            />
+        )
     }
 
     if (access === 'loading' || (loading && access === 'admin')) {
@@ -764,10 +784,21 @@ export default function AdminCharacters({ language = 'ru' }) {
 
                                             <button
                                                 type="button"
+                                                className="admin-character-action-button"
+                                                onClick={() => handleEdit(character)}
+                                                title={t.edit}
+                                                aria-label={t.edit}
+                                            >
+                                                <Pencil size={16} />
+                                            </button>
+
+                                            <button
+                                                type="button"
                                                 className="admin-character-action-button is-danger"
                                                 onClick={() => handleDelete(character)}
                                                 disabled={deletingId === character.id}
                                                 title={t.delete}
+                                                aria-label={t.delete}
                                             >
                                                 {deletingId === character.id
                                                     ? <RefreshCw size={16} className="admin-status-spinner" />
