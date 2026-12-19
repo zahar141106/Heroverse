@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import CharacterViewer from './components/CharacterViewer'
 import AccountControls from './components/AccountControls'
+import AdminUsers from './components/AdminUsers'
 
 const factIcons = {
     genius: Cpu,
@@ -875,6 +876,7 @@ function App() {
     const characterMatch = pathname.match(/^\/characters\/([^/]+)\/?$/)
     const slug = characterMatch ? decodeURIComponent(characterMatch[1]) : null
     const isCatalog = pathname === '/' || pathname === ''
+    const isAdminUsers = pathname === '/admin/users' || pathname === '/admin/users/'
 
     useEffect(() => {
         window.localStorage.setItem('heroverse-language', language)
@@ -933,6 +935,10 @@ function App() {
 
         return () => window.removeEventListener('heroverse-language-toggle', toggleLanguage)
     }, [])
+
+    if (isAdminUsers) {
+        return <AdminUsers language={language} />
+    }
 
     if (isCatalog) {
         return (

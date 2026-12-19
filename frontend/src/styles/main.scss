@@ -1,4 +1,3 @@
-
 @use './abstracts/variables';
 @use './abstracts/mixins';
 @use './base/reset';
@@ -6,3 +5,4 @@
 @use './components/account';
 @use './pages/character';
 @use './pages/catalog';
+@use './pages/admin';

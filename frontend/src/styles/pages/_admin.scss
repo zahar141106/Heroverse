@@ -1,0 +1,450 @@
+
+@use '../abstracts/variables' as *;
+
+.admin-users-page {
+    min-height: 100vh;
+    background: $color-background;
+    color: $color-text;
+
+    .admin-users-main {
+        width: min(1440px, calc(100% - 64px));
+        margin: 0 auto;
+        padding: 72px 0 100px;
+    }
+
+    .admin-users-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 32px;
+        margin-bottom: 42px;
+
+        h1 {
+            margin: 12px 0;
+            font-family: $font-display;
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: $color-muted;
+            font-size: 14px;
+        }
+    }
+
+    .admin-users-eyebrow {
+        color: $color-accent;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .admin-users-total {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 150px;
+        padding: 20px 24px;
+        border: 1px solid rgba($color-accent, 0.2);
+        background: rgba($color-surface, 0.7);
+
+        span {
+            color: $color-muted;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        strong {
+            color: $color-accent;
+            font-family: $font-display;
+            font-size: 36px;
+        }
+    }
+
+    .admin-users-panel {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: $color-surface;
+    }
+
+    .admin-users-panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        h2 {
+            margin-top: 8px;
+            font-family: $font-display;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+    }
+
+    .admin-refresh-button {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: transparent;
+        color: $color-muted;
+        cursor: pointer;
+        transition: $transition-fast;
+
+        &:hover:not(:disabled) {
+            border-color: $color-accent;
+            color: $color-accent;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    .admin-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-users-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        th {
+            padding: 17px 22px;
+            color: $color-muted;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        td {
+            padding: 19px 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.025);
+            }
+        }
+    }
+
+    .admin-user-email {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        strong {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        > div span {
+            color: $color-muted;
+            font-size: 11px;
+        }
+    }
+
+    .admin-user-avatar {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba($color-accent, 0.2);
+        background: rgba($color-accent, 0.06);
+        color: $color-accent;
+    }
+
+    .admin-role-select {
+        min-width: 145px;
+        padding: 9px 28px 9px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: $color-background;
+        color: $color-text;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+
+        &:focus {
+            outline: 1px solid $color-accent;
+        }
+
+        &:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        option {
+            background: $color-background;
+            color: $color-text;
+        }
+    }
+
+    .admin-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+
+        > span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        &.is-active {
+            color: #72d9a0;
+
+            > span {
+                background: #72d9a0;
+                box-shadow: 0 0 8px rgba(114, 217, 160, 0.4);
+            }
+        }
+
+        &.is-blocked {
+            color: #f07878;
+
+            > span {
+                background: #f07878;
+            }
+        }
+    }
+
+    .admin-date {
+        color: $color-muted;
+        font-size: 12px;
+    }
+
+    .admin-user-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .admin-action-button {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: transparent;
+        color: $color-muted;
+        cursor: pointer;
+        transition: $transition-fast;
+
+        &:hover:not(:disabled) {
+            border-color: $color-accent;
+            color: $color-accent;
+        }
+
+        &.is-danger:hover:not(:disabled) {
+            border-color: #f07878;
+            color: #f07878;
+        }
+
+        &:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+    }
+
+    .admin-pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        > span {
+            color: $color-muted;
+            font-size: 12px;
+        }
+
+        > div {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: transparent;
+            color: $color-text;
+            cursor: pointer;
+            transition: $transition-fast;
+
+            &:hover:not(:disabled) {
+                border-color: $color-accent;
+                color: $color-accent;
+            }
+
+            &:disabled {
+                opacity: 0.3;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .admin-message {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding: 15px 18px;
+        border: 1px solid transparent;
+        font-size: 13px;
+
+        button {
+            padding: 5px 10px;
+            border: 1px solid currentColor;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+    }
+
+    .admin-message-error {
+        border-color: rgba(240, 120, 120, 0.3);
+        background: rgba(240, 120, 120, 0.06);
+        color: #f07878;
+    }
+
+    .admin-message-success {
+        border-color: rgba(114, 217, 160, 0.25);
+        background: rgba(114, 217, 160, 0.05);
+        color: #72d9a0;
+    }
+
+    .admin-page-status {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 180px;
+        padding: 30px;
+        color: $color-muted;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .admin-access-message {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 70vh;
+        padding: 30px;
+        text-align: center;
+
+        > svg {
+            color: $color-accent;
+        }
+
+        p {
+            max-width: 450px;
+            color: $color-muted;
+            line-height: 1.7;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 20px;
+            border: 1px solid rgba($color-accent, 0.4);
+            color: $color-accent;
+            text-decoration: none;
+            transition: $transition-fast;
+
+            &:hover {
+                background: rgba($color-accent, 0.08);
+            }
+        }
+    }
+
+    .admin-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: $color-muted;
+        font-size: 12px;
+        text-decoration: none;
+        transition: $transition-fast;
+
+        &:hover {
+            color: $color-accent;
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-users-page {
+        .admin-users-main {
+            width: calc(100% - 36px);
+            padding-top: 50px;
+        }
+
+        .admin-users-table {
+            min-width: 850px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-users-page {
+        .admin-users-main {
+            width: calc(100% - 28px);
+            padding: 35px 0 60px;
+        }
+
+        .admin-users-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 22px;
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .admin-users-total {
+                width: 100%;
+            }
+        }
+
+        .admin-users-panel-heading {
+            padding: 20px;
+        }
+
+        .admin-pagination {
+            padding: 16px;
+        }
+
+        .admin-message {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+}

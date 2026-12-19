@@ -1,8 +1,10 @@
+
 import hmac
 from pathlib import Path
 
 import click
 from flask import Flask, jsonify, request
+from sqlalchemy import func
 
 from config import Config
 from app.extensions import db, migrate
@@ -20,12 +22,13 @@ def create_app():
 
     from app.models import Character, Comic, Universe, User
     from app.routes import api, auth
+    from app.routes.admin import admin
     from app.routes.library import library
-    from sqlalchemy import func
 
     app.register_blueprint(api)
     app.register_blueprint(auth)
     app.register_blueprint(library)
+    app.register_blueprint(admin)
 
     @app.before_request
     def protect_api_requests():
@@ -83,13 +86,13 @@ def create_app():
                 "An account with this email already exists"
             )
 
-        admin = User(
+        admin_user = User(
             email=email,
             role="admin"
         )
-        admin.set_password(password)
+        admin_user.set_password(password)
 
-        db.session.add(admin)
+        db.session.add(admin_user)
         db.session.commit()
 
         click.echo(f"Administrator created: {email}")
