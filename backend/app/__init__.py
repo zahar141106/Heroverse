@@ -23,12 +23,14 @@ def create_app():
     from app.models import Character, Comic, Universe, User
     from app.routes import api, auth
     from app.routes.admin import admin
+    from app.routes.admin_characters import admin_characters
     from app.routes.library import library
 
     app.register_blueprint(api)
     app.register_blueprint(auth)
     app.register_blueprint(library)
     app.register_blueprint(admin)
+    app.register_blueprint(admin_characters)
 
     @app.before_request
     def protect_api_requests():

@@ -29,7 +29,9 @@ def serialize_character(character, language):
         "tagline": translation.tagline if translation else None,
         "biography": translation.biography if translation else None,
         "image_path": character.image_path,
-        "model_path": character.model_path
+        "model_path": character.model_path,
+        "page_template": character.page_template,
+        "theme_config": character.theme_config
     }
 
 
@@ -120,7 +122,9 @@ def status():
 def get_characters():
     language = request.args.get("lang", "en").lower()
 
-    characters = Character.query.order_by(Character.id.asc()).all()
+    characters = Character.query.filter_by(
+        status="published"
+    ).order_by(Character.id.asc()).all()
 
     return jsonify({
         "language": language,
@@ -135,7 +139,10 @@ def get_characters():
 def get_character(slug):
     language = request.args.get("lang", "en").lower()
 
-    character = Character.query.filter_by(slug=slug).first()
+    character = Character.query.filter_by(
+        slug=slug,
+        status="published"
+    ).first()
 
     if character is None:
         return jsonify({

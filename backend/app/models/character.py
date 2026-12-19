@@ -21,6 +21,27 @@ class Character(db.Model):
     image_path = db.Column(db.String(255))
     model_path = db.Column(db.String(255))
 
+    page_template = db.Column(
+        db.String(50),
+        nullable=False,
+        default="generic",
+        server_default="legacy"
+    )
+
+    status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="draft",
+        server_default="published"
+    )
+
+    theme_config = db.Column(
+        db.JSON,
+        nullable=False,
+        default=dict,
+        server_default=db.text("'{}'")
+    )
+
     translations = db.relationship(
         "CharacterTranslation",
         back_populates="character",

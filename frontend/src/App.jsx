@@ -20,6 +20,7 @@ import {
 import CharacterViewer from './components/CharacterViewer'
 import AccountControls from './components/AccountControls'
 import AdminUsers from './components/AdminUsers'
+import AdminCharacters from './components/AdminCharacters'
 
 const factIcons = {
     genius: Cpu,
@@ -877,6 +878,9 @@ function App() {
     const slug = characterMatch ? decodeURIComponent(characterMatch[1]) : null
     const isCatalog = pathname === '/' || pathname === ''
     const isAdminUsers = pathname === '/admin/users' || pathname === '/admin/users/'
+    const isAdminCharacters =
+        pathname === '/admin/characters' ||
+        pathname === '/admin/characters/'
 
     useEffect(() => {
         window.localStorage.setItem('heroverse-language', language)
@@ -935,6 +939,10 @@ function App() {
 
         return () => window.removeEventListener('heroverse-language-toggle', toggleLanguage)
     }, [])
+
+    if (isAdminCharacters) {
+        return <AdminCharacters language={language} />
+    }
 
     if (isAdminUsers) {
         return <AdminUsers language={language} />
