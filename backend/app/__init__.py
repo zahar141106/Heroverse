@@ -1,6 +1,8 @@
-
+import hmac
 from pathlib import Path
-from flask import Flask, jsonify
+
+import click
+from flask import Flask, jsonify, request
 
 from config import Config
 from app.extensions import db, migrate
@@ -16,10 +18,40 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
 
-    from app.models import Character, Comic, Universe
-    from app.routes import api
+    from app.models import Character, Comic, Universe, User
+    from app.routes import api, auth
+    from app.routes.library import library
+    from sqlalchemy import func
 
     app.register_blueprint(api)
+    app.register_blueprint(auth)
+    app.register_blueprint(library)
+
+    @app.before_request
+    def protect_api_requests():
+        if not request.path.startswith("/api/"):
+            return None
+
+        if request.method in {"GET", "HEAD", "OPTIONS"}:
+            return None
+
+        expected_token = request.headers.get("X-CSRF-Token", "")
+        session_token = request.cookies.get("session")
+
+        if not expected_token or not session_token:
+            return jsonify({"error": "CSRF token is missing"}), 403
+
+        from flask import session
+
+        stored_token = session.get("csrf_token")
+
+        if not stored_token or not hmac.compare_digest(
+            expected_token,
+            stored_token
+        ):
+            return jsonify({"error": "Invalid CSRF token"}), 403
+
+        return None
 
     @app.route("/health")
     def health():
@@ -27,5 +59,39 @@ def create_app():
             "ok": True,
             "service": "Heroverse API"
         })
+
+    @app.cli.command("create-admin")
+    def create_admin():
+        email = click.prompt("Administrator email").strip().lower()
+        password = click.prompt(
+            "Administrator password",
+            hide_input=True,
+            confirmation_prompt=True
+        )
+
+        if len(password) < 12:
+            raise click.ClickException(
+                "Administrator password must contain at least 12 characters"
+            )
+
+        existing_user = User.query.filter(
+            func.lower(User.email) == email
+        ).first()
+
+        if existing_user:
+            raise click.ClickException(
+                "An account with this email already exists"
+            )
+
+        admin = User(
+            email=email,
+            role="admin"
+        )
+        admin.set_password(password)
+
+        db.session.add(admin)
+        db.session.commit()
+
+        click.echo(f"Administrator created: {email}")
 
     return app

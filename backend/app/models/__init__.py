@@ -1,3 +1,4 @@
+
 from app.models.character import (
     Character,
     CharacterTranslation,
@@ -8,6 +9,13 @@ from app.models.character import (
 )
 from app.models.comic import Comic, ComicTranslation
 from app.models.universe import Universe, UniverseTranslation
+from app.models.user import User
+from app.models.library import (
+    FavoriteCharacter,
+    FavoriteComic,
+    ComicPage,
+    ReadingProgress
+)
 
 __all__ = [
     "Character",
@@ -19,5 +27,10 @@ __all__ = [
     "Comic",
     "ComicTranslation",
     "Universe",
-    "UniverseTranslation"
+    "UniverseTranslation",
+    "User",
+    "FavoriteCharacter",
+    "FavoriteComic",
+    "ComicPage",
+    "ReadingProgress"
 ]
