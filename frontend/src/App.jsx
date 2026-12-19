@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react'
 import {
     RotateCcw,
@@ -17,6 +18,7 @@ import {
     Network
 } from 'lucide-react'
 import CharacterViewer from './components/CharacterViewer'
+import AccountControls from './components/AccountControls'
 
 const factIcons = {
     genius: Cpu,
@@ -228,6 +230,8 @@ function Catalog({ language, t, characters, loading, error }) {
                 >
                     {language.toUpperCase()}
                 </button>
+
+                <AccountControls language={language} />
 
                 <button className="menu-button" aria-label={t.menu}>
                     <Menu size={21} />
@@ -744,6 +748,8 @@ function CharacterPage({ language, setLanguage, t, slug }) {
                 >
                     {language.toUpperCase()}
                 </button>
+
+                <AccountControls language={language} />
 
                 <button className="menu-button" aria-label={t.menu}>
                     <Menu size={21} />

@@ -1,6 +1,8 @@
+
 @use './abstracts/variables';
 @use './abstracts/mixins';
 @use './base/reset';
 @use './base/typography';
+@use './components/account';
 @use './pages/character';
 @use './pages/catalog';
