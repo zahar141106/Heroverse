@@ -665,13 +665,15 @@ function CharacterPage({ language, setLanguage, t, slug }) {
 
     useEffect(() => {
         const controller = new AbortController()
+        const hasExistingData = Boolean(archiveData)
 
         async function loadCharacter() {
             try {
-                setApiLoading(true)
+                if (!hasExistingData) {
+                    setApiLoading(true)
+                }
+
                 setApiError('')
-                setArchiveData(null)
-                setModelReady(false)
 
                 const response = await fetch(
                     `/api/characters/${encodeURIComponent(slug)}?lang=${language}`,
@@ -723,7 +725,7 @@ function CharacterPage({ language, setLanguage, t, slug }) {
 
     return (
         <div className={`app character-page ${isSpiderMan ? 'spider-page' : 'tony-page'}`}>
-            <div className={`page-loader ${modelReady && !apiLoading ? 'page-loader-hidden' : ''}`} />
+            <div className={`page-loader ${modelReady ? 'page-loader-hidden' : ''}`} />
 
             <header className="header">
                 <a className="logo" href="/">
